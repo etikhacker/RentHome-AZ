@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { PropertyCard } from "@/components/property/property-card";
 import { ImageGallery } from "@/components/property/image-gallery";
 import { ContactOwnerBox } from "@/components/property/contact-owner-box";
+import { Container } from "@/components/layout/container";
+import { BedDouble, Ruler, Layers3 } from "lucide-react";
 
 const featureLabels: { key: string; label: string }[] = [
   { key: "is_renovated", label: "Təmirli" },
@@ -68,7 +70,7 @@ export default async function ElanDetayPage({ params }: { params: { id: string }
     <>
       <SiteHeader />
 
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-7 py-6 sm:py-8">
+      <Container className="py-6 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           <div className="lg:col-span-2">
             <ImageGallery images={images} />
@@ -132,7 +134,7 @@ export default async function ElanDetayPage({ params }: { params: { id: string }
             </div>
           </div>
 
-          <div className="space-y-4 sm:space-y-5">
+          <div className="space-y-4 sm:space-y-5 lg:sticky lg:top-24 lg:self-start">
             <ContactOwnerBox
               propertyId={property.id}
               ownerId={property.owner_id}
@@ -141,7 +143,7 @@ export default async function ElanDetayPage({ params }: { params: { id: string }
               currentUserId={user?.id ?? null}
             />
 
-            <div className="bg-paper border border-line rounded-2xl p-4 sm:p-5">
+            <div className="rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-5">
               <h3 className="font-display text-lg font-medium mb-2">Ev sahibi</h3>
               <p className="text-sm font-medium">{owner?.full_name ?? "İstifadəçi"}</p>
             </div>
@@ -185,16 +187,15 @@ export default async function ElanDetayPage({ params }: { params: { id: string }
             </div>
           </div>
         )}
-      </div>
+      </Container>
     </>
   );
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-paper border border-line rounded-lg py-2.5 text-center px-1.5">
-      <div className="font-mono font-medium text-sm sm:text-base">{value}</div>
-      <div className="text-[10px] sm:text-[11px] text-ink-soft">{label}</div>
-    </div>
+    <div className="rounded-xl border border-line bg-white px-2 py-3 text-center shadow-[0_8px_20px_-20px_rgba(23,56,50,.8)]"><div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-teal/10 text-teal"><StatIcon label={label} /></div><div className="font-mono text-sm font-semibold text-ink sm:text-base">{value}</div><div className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-soft sm:text-[11px]">{label}</div></div>
   );
 }
+
+function StatIcon({ label }: { label: string }) { const Icon = label === "Otaq" ? BedDouble : label === "Sahə" ? Ruler : Layers3; return <Icon size={14} />; }

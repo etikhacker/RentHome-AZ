@@ -282,7 +282,7 @@ export function ListingForm({ cities, ownerId }: { cities: City[]; ownerId: stri
           </div>
         )}
 
-        <input type="file" accept="image/*,video/*" multiple onChange={handleImagesChange} className="text-sm" />
+        <input type="file" className="block w-full cursor-pointer rounded-xl border border-dashed border-teal/35 bg-teal/[.03] p-4 text-sm text-ink-soft file:mr-3 file:rounded-lg file:border-0 file:bg-teal file:px-3 file:py-2 file:text-sm file:font-medium file:text-white" accept="image/*,video/*" multiple onChange={handleImagesChange} />
         {images.length > 0 && (
           <p className="text-xs text-ink-soft">{t("imagesSelected", { count: images.length })}</p>
         )}

@@ -2,30 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
+:root {
+  --surface: #f5f3ee;
+  --surface-elevated: #ffffff;
+  --text-primary: #173832;
+  --text-secondary: #52635d;
+  --accent: #1f5c51;
+  --accent-warm: #b85c3b;
+  --border-light: rgba(23, 56, 50, 0.1);
+  --border-strong: rgba(23, 56, 50, 0.2);
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 300ms;
 }
 
-body {
-  @apply bg-bg text-ink font-sans;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
+html, body { max-width: 100%; overflow-x: hidden; }
+body { @apply bg-bg text-ink font-sans; min-height: 100vh; }
 
-.card-pin {
-  clip-path: polygon(0 0, 100% 0, 100% 97%, 98% 100%, 2% 100%, 0 98%);
-}
+input, select, textarea { @apply outline-none transition-colors; }
+input:focus, select:focus, textarea:focus { @apply border-teal ring-2 ring-teal/15; }
+::selection { background: rgba(31, 92, 81, 0.18); color: var(--text-primary); }
 
-.card-pin::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 20px;
-  width: 34px;
-  height: 14px;
-  background: rgba(201, 138, 59, 0.6);
-  border: 1px solid rgba(201, 138, 59, 0.75);
-  transform: rotate(-3deg);
+.card-pin { clip-path: polygon(0 0, 100% 0, 100% 97%, 98% 100%, 2% 100%, 0 98%); }
+.card-pin::before { content: ""; position: absolute; top: -9px; left: 20px; width: 34px; height: 14px; background: rgba(168, 117, 45, 0.5); border: 1px solid rgba(168, 117, 45, 0.7); transform: rotate(-3deg); }
+.card-pin-no-tape::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }

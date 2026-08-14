@@ -29,7 +29,7 @@ export function ImageGallery({ images }: { images: Media[] }) {
 
   return (
     <div>
-      <div className="relative">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
         {images[active].media_type === "video" ? (
           <video
             src={images[active].url}
@@ -57,7 +57,7 @@ export function ImageGallery({ images }: { images: Media[] }) {
             <button
               type="button"
               onClick={prev}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur text-ink flex items-center justify-center shadow hover:bg-white"
+              className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur text-ink flex items-center justify-center shadow hover:bg-white"
               aria-label="Əvvəlki şəkil"
             >
               <ChevronLeft size={18} />
@@ -65,12 +65,12 @@ export function ImageGallery({ images }: { images: Media[] }) {
             <button
               type="button"
               onClick={next}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur text-ink flex items-center justify-center shadow hover:bg-white"
+              className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur text-ink flex items-center justify-center shadow hover:bg-white"
               aria-label="Növbəti şəkil"
             >
               <ChevronRight size={18} />
             </button>
-            <div className="absolute bottom-2 right-2 bg-ink/60 text-white text-[11px] px-2 py-0.5 rounded-full">
+            <div className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 bottom-2 right-2 bg-ink/60 text-white text-[11px] px-2 py-0.5 rounded-full">
               {active + 1} / {images.length}
             </div>
           </>
@@ -80,7 +80,7 @@ export function ImageGallery({ images }: { images: Media[] }) {
       {images.length > 1 && (
         <div className="flex gap-2 overflow-x-auto mt-3 pb-1">
           {images.map((img, i) => (
-            <div key={i} className="relative shrink-0">
+            <div key={i} className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100 shrink-0">
               {img.media_type === "video" ? (
                 <video
                   src={img.url}
@@ -101,7 +101,7 @@ export function ImageGallery({ images }: { images: Media[] }) {
                 />
               )}
               {img.media_type === "video" && (
-                <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <span className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 inset-0 flex items-center justify-center pointer-events-none">
                   <span className="w-5 h-5 rounded-full bg-black/50 flex items-center justify-center text-white text-[10px]">
                     ▶
                   </span>
@@ -187,13 +187,13 @@ function Lightbox({
     >
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+        className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
         aria-label="Bağla"
       >
         <X size={22} />
       </button>
 
-      <div className="absolute top-4 left-4 z-10 flex gap-2">
+      <div className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 top-4 left-4 z-10 flex gap-2">
         <button
           onClick={zoomOut}
           disabled={zoom <= 1}
@@ -222,7 +222,7 @@ function Lightbox({
               e.stopPropagation();
               onPrev();
             }}
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+            className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
             aria-label="Əvvəlki şəkil"
           >
             <ChevronLeft size={22} />
@@ -232,12 +232,12 @@ function Lightbox({
               e.stopPropagation();
               onNext();
             }}
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+            className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
             aria-label="Növbəti şəkil"
           >
             <ChevronRight size={22} />
           </button>
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 bg-white/10 text-white text-xs px-3 py-1 rounded-full">
+          <div className="absolute transition-all duration-200 backdrop-blur-md bg-black/35 border border-white/20 bottom-4 left-1/2 -translate-x-1/2 z-10 bg-white/10 text-white text-xs px-3 py-1 rounded-full">
             {active + 1} / {images.length}
           </div>
         </>

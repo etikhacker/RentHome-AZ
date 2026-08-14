@@ -1,103 +1,15 @@
+import Image from "next/image";
+import { House, Star } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { FavoriteButton } from "./favorite-button";
 
-type Props = {
-  property: {
-    id: string;
-    title: string;
-    price: number;
-    floor: number | null;
-    total_floors: number | null;
-    is_premium: boolean;
-    is_renovated: boolean;
-    is_furnished: boolean;
-    has_elevator: boolean;
-    has_balcony: boolean;
-    utilities_included: boolean;
-    cityName?: string;
-    districtName?: string;
-    thumbnailUrl?: string | null;
-    thumbnailType?: string | null;
-  };
-  tilt?: "left" | "right";
-  currentUserId?: string | null;
-  favorited?: boolean;
-};
-
-function buildTags(p: Props["property"]) {
-  const tags: string[] = [];
-  tags.push(p.is_renovated ? "Təmirli" : "Təmirsiz");
-  if (p.is_furnished) tags.push("Əşyalı");
-  if (p.has_elevator) tags.push("Lift");
-  if (p.has_balcony) tags.push("Balkon");
-  if (p.utilities_included) tags.push("Kommunal daxil");
-  return tags;
-}
-
+type Props = { property: { id: string; title: string; price: number; floor: number | null; total_floors: number | null; is_premium: boolean; is_renovated: boolean; is_furnished: boolean; has_elevator: boolean; has_balcony: boolean; utilities_included: boolean; cityName?: string; districtName?: string; thumbnailUrl?: string | null; thumbnailType?: string | null; }; tilt?: "left" | "right"; currentUserId?: string | null; favorited?: boolean; };
+function buildTags(p: Props["property"]) { const tags: string[] = []; if (p.is_renovated) tags.push("Təmirli"); if (p.is_furnished) tags.push("Əşyalı"); if (p.has_elevator) tags.push("Lift"); if (p.has_balcony) tags.push("Balkon"); if (p.utilities_included) tags.push("Kommunal daxil"); return tags; }
 export function PropertyCard({ property, tilt = "left", currentUserId, favorited }: Props) {
-  const rotation = tilt === "left" ? "md:-rotate-[0.6deg]" : "md:rotate-[0.5deg]";
-  const tags = buildTags(property);
-
-  return (
-    <div
-      className={`card-pin relative bg-paper border border-line p-3.5 pb-4
-        transition-transform duration-300 md:hover:-translate-y-1
-        shadow-[0_1px_1px_rgba(22,48,44,0.06),0_8px_16px_-6px_rgba(22,48,44,0.16),0_20px_30px_-18px_rgba(22,48,44,0.18)]
-        ${rotation}`}
-    >
-      {property.is_premium && (
-        <span className="absolute top-2.5 right-2.5 z-10 bg-gold text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
-          PREMIUM
-        </span>
-      )}
-
-      <Link href={`/elan/${property.id}`} className="block">
-        <div className="h-[150px] rounded mb-3 bg-gradient-to-br from-[#cfd9c9] to-[#b9c4b3] flex items-center justify-center text-xs text-ink-soft overflow-hidden">
-          {property.thumbnailUrl ? (
-            property.thumbnailType === "video" ? (
-              <video src={property.thumbnailUrl} className="w-full h-full object-cover" />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={property.thumbnailUrl} alt={property.title} className="w-full h-full object-cover" />
-            )
-          ) : (
-            "şəkil"
-          )}
-        </div>
-
-        <h3 className="text-[15.5px] font-semibold mb-1 text-balance">{property.title}</h3>
-        <p className="text-[12.5px] text-ink-soft mb-2.5">
-          {property.districtName ?? ""} {property.cityName ? `, ${property.cityName}` : ""}
-          {property.floor && property.total_floors
-            ? ` · ${property.floor}/${property.total_floors} mərtəbə`
-            : ""}
-        </p>
-
-        {tags.length > 0 && (
-          <div className="flex gap-1.5 flex-wrap mb-3">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[11px] text-ink-soft border border-line px-2 py-0.5 rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </Link>
-
-      <div className="flex items-center justify-between border-t border-dashed border-line pt-2.5">
-        <span className="font-mono text-[15px] font-medium text-brick">
-          {property.price} ₼
-          <small className="font-sans text-[11px] text-ink-soft"> /ay</small>
-        </span>
-        <FavoriteButton
-          propertyId={property.id}
-          currentUserId={currentUserId}
-          initialFavorited={favorited}
-        />
-      </div>
-    </div>
-  );
+  const tags = buildTags(property); const visibleTags = tags.slice(0, 3); const rest = tags.length - visibleTags.length; const rotation = tilt === "left" ? "lg:-rotate-[0.45deg]" : "lg:rotate-[0.4deg]";
+  return <article className={`card-pin-no-tape group relative overflow-hidden rounded-card border border-line bg-paper p-3.5 pb-4 shadow-[0_10px_28px_-20px_rgba(23,56,50,.5)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_-22px_rgba(23,56,50,.55)] lg:card-pin ${rotation}`}>
+    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-br from-slate-100 to-stone-200"><Link href={`/elan/${property.id}`} className="block h-full"><div className="absolute inset-0 z-10 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-70" />{property.thumbnailUrl ? property.thumbnailType === "video" ? <video src={property.thumbnailUrl} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" muted playsInline /> : <Image src={property.thumbnailUrl} alt={property.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px" unoptimized className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <div className="flex h-full flex-col items-center justify-center gap-2 text-ink-soft"><House size={28} strokeWidth={1.5} /><span className="text-xs">Şəkil əlavə edilməyib</span></div>}</Link>{property.is_premium && <span className="absolute left-2.5 top-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-gold-deep/95 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white"><Star size={11} fill="currentColor" />Premium</span>}<div className="absolute right-2.5 top-2.5 z-20"><FavoriteButton propertyId={property.id} currentUserId={currentUserId} initialFavorited={favorited} /></div></div>
+    <Link href={`/elan/${property.id}`} className="block"><h3 className="mt-3 line-clamp-2 min-h-[2.7rem] text-[15.5px] font-semibold leading-snug text-ink">{property.title}</h3><p className="mt-1 min-h-[1.25rem] text-[12.5px] text-ink-soft">{property.districtName ?? ""}{property.cityName ? `, ${property.cityName}` : ""}{property.floor && property.total_floors ? ` · ${property.floor}/${property.total_floors} mərtəbə` : ""}</p>{visibleTags.length > 0 && <div className="mt-2.5 flex min-h-[1.5rem] flex-wrap gap-1.5">{visibleTags.map((tag) => <span key={tag} className="rounded-full bg-teal/8 px-2 py-0.5 text-[11px] text-teal-deep">{tag}</span>)}{rest > 0 && <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] text-ink-soft">+{rest}</span>}</div>}</Link>
+    <div className="mt-3 flex items-center justify-between border-t border-dashed border-line pt-2.5"><span className="font-mono text-[17px] font-semibold text-brick">{property.price} ₼ <small className="font-sans text-[11px] font-normal text-ink-soft">/ay</small></span></div>
+  </article>;
 }

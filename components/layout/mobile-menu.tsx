@@ -60,12 +60,12 @@ export function MobileMenu({
     mounted && open
       ? createPortal(
           <aside
-            className="fixed inset-0 z-[100] flex flex-col bg-paper md:hidden"
+            className="fixed inset-0 z-[100] flex flex-col bg-black/35 backdrop-blur-sm transition-opacity duration-200 md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobil menyu"
           >
-            <div className="flex items-center justify-between border-b border-line px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))]">
+            <div className="ml-auto flex h-full w-full max-w-md flex-col bg-paper transition-transform duration-300 border-b border-line px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))]">
               <span className="font-display text-lg font-semibold leading-none tracking-tight">
                 Rent<span className="text-brick">Home</span> AZ
               </span>
@@ -79,11 +79,12 @@ export function MobileMenu({
               </button>
             </div>
 
-            <div className="border-b border-line px-5 py-4">
+            <div className="border-b border-line px-5 py-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-ink-soft">Dil</p>
               <LanguageSwitcher current={locale} />
             </div>
 
             <nav className="flex-1 space-y-1 overflow-y-auto overscroll-contain px-5 py-4">
+              <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.16em] text-ink-soft">Naviqasiya</p>
               {navItems.map((item) => (
                 <Link
                   key={item.href}
@@ -97,6 +98,7 @@ export function MobileMenu({
 
               {isAuthed && (
                 <>
+                  <p className="mb-2 mt-5 px-3 text-[10px] font-bold uppercase tracking-[.16em] text-ink-soft">Hesab</p>
                   <div className="my-3 border-t border-line" />
                   <Link
                     href="/mesajlar"
@@ -174,7 +176,7 @@ export function MobileMenu({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="md:hidden -mr-2 p-2 text-ink-soft hover:text-ink"
+        className="md:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-lg p-2 text-ink-soft hover:text-ink"
         aria-label="Menyunu aç"
         aria-expanded={open}
       >

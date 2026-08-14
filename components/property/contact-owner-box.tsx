@@ -52,7 +52,7 @@ export function ContactOwnerBox({
   }
 
   return (
-    <div className="bg-paper border border-line rounded-2xl p-5">
+    <div className="transition-colors bg-paper border border-line bg-white shadow-[0_12px_30px_-24px_rgba(23,56,50,.6)] rounded-2xl p-5">
       <h3 className="font-display text-lg font-medium mb-3">{t("contactTitle")}</h3>
 
       <div className="flex flex-col gap-2 mb-4 sm:flex-row">
@@ -67,7 +67,7 @@ export function ContactOwnerBox({
             href={`https://wa.me/${ownerWhatsapp.replace(/\D/g, "")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 text-center bg-teal text-white rounded-lg py-2.5 text-sm font-medium"
+            className="flex-1 text-center bg-brick text-white rounded-lg py-2.5 text-sm font-medium"
           >
             {t("whatsapp")}
           </a>

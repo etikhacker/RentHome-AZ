@@ -58,8 +58,10 @@ function GirisForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bg px-4 sm:px-6 py-10">
-      <div className="w-full max-w-sm bg-paper border border-line rounded-2xl p-5 sm:p-7">
+    <div className="min-h-screen bg-bg px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto grid min-h-[620px] w-full max-w-5xl overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_70px_-35px_rgba(23,56,50,.55)] md:grid-cols-2">
+        <aside className="hidden flex-col justify-between bg-teal p-10 text-white md:flex"><div><span className="font-display text-2xl font-semibold">Rent<span className="text-orange-200">Home</span> AZ</span><p className="mt-16 max-w-xs font-display text-4xl leading-tight">Doğru ev, daha rahat həyat.</p><p className="mt-4 max-w-sm text-sm leading-6 text-white/75">Yoxlanılmış kirayə elanlarını kəşf edin və axtarışınızı bir neçə dəqiqəyə tamamlayın.</p></div><div className="flex items-center gap-2 text-xs text-white/70">Etibarlı daşınmaz əmlak platforması</div></aside>
+      <div className="w-full max-w-sm self-center justify-self-center p-5 sm:p-9">
         <h1 className="font-display text-2xl font-medium mb-1">{t("title")}</h1>
         <p className="text-sm text-ink-soft mb-6">{t("subtitle")}</p>
 
@@ -71,7 +73,7 @@ function GirisForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+              className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm transition-colors"
               placeholder={t("emailPlaceholder")}
             />
           </div>
@@ -83,7 +85,7 @@ function GirisForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+              className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm transition-colors"
               placeholder="••••••••"
             />
           </div>
@@ -95,7 +97,7 @@ function GirisForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-teal hover:bg-teal-deep text-white rounded-lg py-2.5 text-sm font-medium disabled:opacity-60"
+            className="h-11 w-full rounded-lg bg-brick text-sm font-semibold text-white transition-colors hover:bg-brick-deep disabled:opacity-60"
           >
             {loading ? t("submitting") : t("submit")}
           </button>
@@ -121,6 +123,7 @@ function GirisForm() {
             {t("registerLink")}
           </Link>
         </p>
+      </div>
       </div>
     </div>
   );

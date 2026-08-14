@@ -17,7 +17,7 @@ export function PropertyFilters({
         <select
           name="city"
           defaultValue={searchParams.city ?? ""}
-          className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+          className="h-11 w-full rounded-lg border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
         >
           <option value="">Bütün şəhərlər</option>
           {cities.map((c) => (
@@ -35,7 +35,7 @@ export function PropertyFilters({
           name="min_price"
           defaultValue={searchParams.min_price ?? ""}
           placeholder="0"
-          className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+          className="h-11 w-full rounded-lg border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
         />
       </div>
 
@@ -46,7 +46,7 @@ export function PropertyFilters({
           name="max_price"
           defaultValue={searchParams.max_price ?? ""}
           placeholder="2000"
-          className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+          className="h-11 w-full rounded-lg border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
         />
       </div>
 
@@ -55,7 +55,7 @@ export function PropertyFilters({
         <select
           name="rooms"
           defaultValue={searchParams.rooms ?? ""}
-          className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+          className="h-11 w-full rounded-lg border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
         >
           <option value="">Fərq etməz</option>
           <option value="1">1 otaq</option>
@@ -70,7 +70,7 @@ export function PropertyFilters({
         <select
           name="type"
           defaultValue={searchParams.type ?? ""}
-          className="w-full border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
+          className="h-11 w-full rounded-lg border border-line bg-white rounded-lg px-3 py-2.5 text-sm"
         >
           <option value="">Hamısı</option>
           <option value="menzil">Mənzil</option>

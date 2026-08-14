@@ -5,6 +5,9 @@ import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
+import { Container } from "@/components/layout/container";
+import { HeaderShell } from "@/components/layout/header-shell";
+import { HeaderNav } from "@/components/layout/header-nav";
 
 export async function SiteHeader() {
   const supabase = createClient();
@@ -39,8 +42,9 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/95 py-4 sm:py-5 backdrop-blur">
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-7">
+    <header className="sticky top-0 z-50 border-b border-line/70 py-3.5 sm:py-4 backdrop-blur-md">
+      <HeaderShell>
+      <Container className="flex items-center justify-between gap-2">
         <Link
           href="/"
           className="min-w-0 shrink font-display text-[18px] sm:text-[22px] font-semibold tracking-tight leading-none"
@@ -48,13 +52,7 @@ export async function SiteHeader() {
           Rent<span className="text-brick">Home</span> AZ
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-ink-soft">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-ink">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <HeaderNav items={navItems} />
 
         <div className="flex items-center gap-2 sm:gap-3.5">
           <div className="hidden md:block">
@@ -116,7 +114,8 @@ export async function SiteHeader() {
             unreadNotifications={unreadNotifications}
           />
         </div>
-      </div>
+      </Container>
+      </HeaderShell>
     </header>
   );
 }
