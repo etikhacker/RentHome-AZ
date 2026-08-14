@@ -118,7 +118,7 @@ export default async function HomePage() {
           </Reveal>
 
           <div className="hidden md:block">
-            <div className="rounded-2xl overflow-hidden shadow-[0_20px_50px_-15px_rgba(22,48,44,0.35)]"><Image src="https://images.pexels.com/photos/7851906/pexels-photo-7851906.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="İstirahət otağı" width={1000} height={840} priority sizes="(max-width: 768px) 100vw, 50vw" className="h-[420px] w-full object-cover" />
+            <div className="rounded-2xl overflow-hidden shadow-[0_20px_50px_-15px_rgba(22,48,44,0.35)]"><Image src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="İstirahət otağı" width={1200} height={1000} priority sizes="(max-width: 768px) 100vw, 50vw" className="h-[420px] w-full object-cover" />
             </div>
           </div>
         </div>
