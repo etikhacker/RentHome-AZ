@@ -65,25 +65,26 @@ export function MobileMenu({
             aria-modal="true"
             aria-label="Mobil menyu"
           >
-            <div className="ml-auto flex h-full w-full max-w-md flex-col bg-paper transition-transform duration-300 border-b border-line px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))]">
-              <span className="font-display text-lg font-semibold leading-none tracking-tight">
-                Rent<span className="text-brick">Home</span> AZ
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="p-2 text-ink-soft hover:text-ink"
-                aria-label="Menyunu bağla"
-              >
-                <X size={22} />
-              </button>
-            </div>
+            <div className="ml-auto flex h-full w-[88vw] max-w-sm flex-col border-l border-line bg-paper px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] shadow-2xl">
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+                <span className="font-display text-lg font-semibold leading-none tracking-tight">
+                  Rent<span className="text-brick">Home</span> AZ
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg p-2 text-ink-soft transition-colors hover:bg-white hover:text-ink"
+                  aria-label="Menyunu bağla"
+                >
+                  <X size={22} />
+                </button>
+              </div>
 
-            <div className="border-b border-line px-5 py-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-ink-soft">Dil</p>
+              <div className="border-b border-line py-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-ink-soft">Dil</p>
               <LanguageSwitcher current={locale} />
             </div>
 
-            <nav className="flex-1 space-y-1 overflow-y-auto overscroll-contain px-5 py-4">
+            <nav className="flex-1 space-y-1 overflow-y-auto overscroll-contain py-4">
               <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.16em] text-ink-soft">Naviqasiya</p>
               {navItems.map((item) => (
                 <Link
@@ -130,7 +131,7 @@ export function MobileMenu({
               )}
             </nav>
 
-            <div className="space-y-2.5 border-t border-line px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="space-y-2.5 border-t border-line py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               {isAuthed ? (
                 <Link
                   href="/profil"
@@ -165,6 +166,7 @@ export function MobileMenu({
                   </Link>
                 </>
               )}
+              </div>
             </div>
           </aside>,
           document.body
