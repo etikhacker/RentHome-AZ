@@ -1,4 +1,4 @@
-/* Hallmark · theme: loom · genre: editorial · scope: app · search a rental by monthly budget */
+/* Hallmark · custom RentHome theme · scope: app · search by monthly budget */
 /* Critique: the previous marketing tiles obscured the only task. Give the photo and search form priority. */
 :root {
   --rh-edge: #788981;
@@ -365,9 +365,9 @@ body:has(.rh-page) {
   border: 1px solid var(--rh-edge);
   background: none;
   color: var(--rh-ink);
-  width: 3.25rem;
+  width: auto;
   position: relative;
-  padding: 0;
+  padding: 0 0.9rem;
 }
 .rh-more svg {
   width: 1.35rem;
@@ -384,8 +384,10 @@ body:has(.rh-page) {
   width: 1.3rem;
   line-height: 1.3rem;
 }
-.rh-more span {
-  display: none;
+@media (min-width: 941px) and (max-width: 1119px) {
+  .rh-more span {
+    display: none;
+  }
 }
 .rh-more:hover,
 .rh-more[aria-expanded="true"],
@@ -941,11 +943,8 @@ body:has(.rh-page) {
   .rh-heading {
     flex-wrap: wrap;
   }
-  .rh-more span {
-    display: none;
-  }
   .rh-more {
-    flex: 0 0 3.2rem;
+    gap: 0.35rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
