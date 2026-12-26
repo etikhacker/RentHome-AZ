@@ -1,64 +1,72 @@
-import { createClient } from "@/lib/supabase/server";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PropertyCard } from "@/components/property/property-card";
-import { PropertyFilters } from "@/components/property/property-filters";
-import { Container } from "@/components/layout/container";
-import { House, SearchX } from "lucide-react";
-
-type SearchParams = {
-  city?: string;
-  min_price?: string;
-  max_price?: string;
-  rooms?: string;
-  type?: string;
-  renovated?: string;
-  furnished?: string;
-  elevator?: string;
-  premium?: string;
-};
+import { createClient } from "@/lib/supabase/server";
+import { HeroSearch } from "@/components/property/hero-search";
+import { DiscoveryState } from "@/components/property/discovery-state";
+import { getLocale } from "next-intl/server";
+import { discovery } from "@/lib/i18n/discovery";
+import type { Locale } from "@/lib/i18n/dictionary";
+import { normalize, seedCities } from "@/lib/discovery";
 
 export default async function ElanlarPage({
   searchParams,
 }: {
-  searchParams: SearchParams;
+  searchParams: Record<string, string | string[] | undefined>;
 }) {
+  const locale = (await getLocale()) as Locale;
+  const t = discovery[locale];
   const supabase = createClient();
 
   const { data: cities } = await supabase
     .from("cities")
-    .select("id, name")
-    .order("name");
+    .select("id, name, slug")
+    .order("name")
+    .abortSignal(AbortSignal.timeout(4500));
 
+  const choices = cities ?? seedCities;
+  const selected = normalize(searchParams, choices);
+  const cityId =
+    selected.city && cities?.find((c) => c.slug === selected.city || c.id === selected.city)?.id;
+  const invalid = Number(selected.min_price) > Number(selected.max_price);
   let query = supabase
     .from("properties")
     .select(
-      `id, title, price, floor, total_floors, is_premium, is_renovated,
+      `id, title, price, rooms, area_m2, floor, total_floors, is_premium, is_renovated,
        is_furnished, has_elevator, has_balcony, utilities_included,
        cities ( name ),
        districts ( name ),
-       property_images ( url, sort_order, media_type )`
+       property_images ( url, sort_order, media_type )`,
     )
-    .eq("status", "tesdiqlendi")
-    .order("created_at", { ascending: false });
+    .eq("status", "tesdiqlendi");
+  if (selected.sort) query = query.order("price", { ascending: selected.sort === "asc" });
+  query = query.order("created_at", { ascending: false });
 
-  if (searchParams.city) query = query.eq("city_id", searchParams.city);
-  if (searchParams.min_price) query = query.gte("price", Number(searchParams.min_price));
-  if (searchParams.max_price) query = query.lte("price", Number(searchParams.max_price));
-  if (searchParams.rooms) {
-    const rooms = Number(searchParams.rooms);
-    rooms >= 4 ? (query = query.gte("rooms", 4)) : (query = query.eq("rooms", rooms));
+  if (cityId) query = query.eq("city_id", cityId);
+  if (selected.min_price) query = query.gte("price", Number(selected.min_price));
+  if (selected.max_price) query = query.lte("price", Number(selected.max_price));
+  if (selected.rooms) {
+    const rooms = Number(selected.rooms);
+    query = rooms >= 4 ? query.gte("rooms", 4) : query.eq("rooms", rooms);
   }
-  if (searchParams.renovated === "1") query = query.eq("is_renovated", true);
-  if (searchParams.furnished === "1") query = query.eq("is_furnished", true);
-  if (searchParams.elevator === "1") query = query.eq("has_elevator", true);
-  if (searchParams.type) query = query.eq("property_type", searchParams.type);
-  if (searchParams.premium === "1") query = query.eq("is_premium", true);
+  if (selected.renovated === "1") query = query.eq("is_renovated", true);
+  if (selected.furnished === "1") query = query.eq("is_furnished", true);
+  if (selected.elevator === "1") query = query.eq("has_elevator", true);
+  if (selected.balcony) query = query.eq("has_balcony", true);
+  if (selected.utilities) query = query.eq("utilities_included", true);
+  if (selected.type) query = query.eq("property_type", selected.type);
+  if (selected.premium === "1") query = query.eq("is_premium", true);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const { data: properties, error } = await query;
+  const [
+    {
+      data: { user },
+    },
+    { data: properties, error },
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    invalid || (selected.city && !cityId)
+      ? Promise.resolve({ data: null, error: true })
+      : query.abortSignal(AbortSignal.timeout(4500)),
+  ]);
 
   let favoritedIds = new Set<string>();
   if (user && properties && properties.length > 0) {
@@ -66,48 +74,52 @@ export default async function ElanlarPage({
       .from("favorites")
       .select("property_id")
       .eq("user_id", user.id)
-      .in("property_id", properties.map((p) => p.id));
+      .in(
+        "property_id",
+        properties.map((p) => p.id),
+      );
     favoritedIds = new Set((favs ?? []).map((f) => f.property_id));
   }
 
   return (
     <>
       <SiteHeader />
-
-      <section className="pt-8 sm:pt-10 pb-12 sm:pb-16">
-        <Container>
-          <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div><p className="mb-1 text-xs font-semibold uppercase tracking-[.16em] text-teal">RentHome AZ</p><h1 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">Bütün elanlar</h1></div>
-            <span className="text-sm text-ink-soft">{properties?.length ?? 0} elan göstərilir</span>
-          </div>
-          <div className="mb-4 flex flex-wrap gap-2">
-            {Object.entries(searchParams).filter(([, value]) => Boolean(value)).map(([key, value]) => <span key={key} className="rounded-full bg-teal/10 px-3 py-1 text-xs font-medium text-teal-deep">{key}: {value}</span>)}
-          </div>
-          <PropertyFilters cities={cities ?? []} searchParams={searchParams} />
-
-          {error && (
-            <p className="text-sm text-brick">Elanları yükləyərkən xəta baş verdi.</p>
-          )}
-
-          {!error && properties?.length === 0 && (
-            <div className="my-10 rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center shadow-sm"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal/10 text-teal"><SearchX size={28} strokeWidth={1.6} /></div><h2 className="mt-4 font-display text-xl font-semibold">Uyğun elan tapılmadı</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-soft">Axtarış meyarlarını bir qədər genişləndir və ya bütün elanlara yenidən bax.</p><a href="/elanlar" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-teal px-5 text-sm font-semibold text-white hover:bg-teal-deep"><House size={16} />Filterləri sıfırla</a></div>
-          )}
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {properties?.map((p, i) => {
+      <main className="rh-page rh-results">
+        <div className="rh-heading">
+          <h1>
+            {t.results}
+            {!error && !invalid && <small> ({properties?.length ?? 0})</small>}
+          </h1>
+        </div>
+        <HeroSearch
+          key={JSON.stringify(selected)}
+          cities={choices}
+          locale={locale}
+          filters={selected}
+        />
+        {invalid ? (
+          <p role="alert" className="rh-error">
+            {t.invalid}
+          </p>
+        ) : !properties?.length ? (
+          <DiscoveryState locale={locale} failed={!!error} filters={selected} />
+        ) : (
+          <div className="rh-grid">
+            {properties?.map((p) => {
               const sortedImages = [...(p.property_images ?? [])].sort(
-                (a, b) => a.sort_order - b.sort_order
+                (a, b) => a.sort_order - b.sort_order,
               );
               return (
                 <PropertyCard
                   key={p.id}
-                  tilt={i % 2 === 0 ? "left" : "right"}
                   currentUserId={user?.id ?? null}
                   favorited={favoritedIds.has(p.id)}
                   property={{
                     id: p.id,
                     title: p.title,
                     price: p.price,
+                    rooms: p.rooms,
+                    area_m2: p.area_m2,
                     floor: p.floor,
                     total_floors: p.total_floors,
                     is_premium: p.is_premium,
@@ -125,8 +137,8 @@ export default async function ElanlarPage({
               );
             })}
           </div>
-        </Container>
-      </section>
+        )}
+      </main>
     </>
   );
 }
