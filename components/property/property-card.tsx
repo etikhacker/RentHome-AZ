@@ -1,15 +1,107 @@
 import Image from "next/image";
-import { House, Star } from "lucide-react";
+import { House, MapPin, Star } from "lucide-react";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { getDictionary, type Locale } from "@/lib/i18n/dictionary";
+import { discovery } from "@/lib/i18n/discovery";
 import { FavoriteButton } from "./favorite-button";
 
-type Props = { property: { id: string; title: string; price: number; floor: number | null; total_floors: number | null; is_premium: boolean; is_renovated: boolean; is_furnished: boolean; has_elevator: boolean; has_balcony: boolean; utilities_included: boolean; cityName?: string; districtName?: string; thumbnailUrl?: string | null; thumbnailType?: string | null; }; tilt?: "left" | "right"; currentUserId?: string | null; favorited?: boolean; };
-function buildTags(p: Props["property"]) { const tags: string[] = []; if (p.is_renovated) tags.push("Təmirli"); if (p.is_furnished) tags.push("Əşyalı"); if (p.has_elevator) tags.push("Lift"); if (p.has_balcony) tags.push("Balkon"); if (p.utilities_included) tags.push("Kommunal daxil"); return tags; }
-export function PropertyCard({ property, tilt = "left", currentUserId, favorited }: Props) {
-  const tags = buildTags(property); const visibleTags = tags.slice(0, 3); const rest = tags.length - visibleTags.length; const rotation = tilt === "left" ? "lg:-rotate-[0.45deg]" : "lg:rotate-[0.4deg]";
-  return <article className={`card-pin-no-tape group relative overflow-hidden rounded-card border border-line bg-paper p-3.5 pb-4 shadow-[0_10px_28px_-20px_rgba(23,56,50,.5)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_-22px_rgba(23,56,50,.55)] lg:card-pin ${rotation}`}>
-    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-br from-slate-100 to-stone-200"><Link href={`/elan/${property.id}`} className="block h-full"><div className="absolute inset-0 z-10 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-70" />{property.thumbnailUrl ? property.thumbnailType === "video" ? <video src={property.thumbnailUrl} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" muted playsInline /> : <Image src={property.thumbnailUrl} alt={property.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px" unoptimized className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <div className="flex h-full flex-col items-center justify-center gap-2 text-ink-soft"><House size={28} strokeWidth={1.5} /><span className="text-xs">Şəkil əlavə edilməyib</span></div>}</Link>{property.is_premium && <span className="absolute left-2.5 top-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-gold-deep/95 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white"><Star size={11} fill="currentColor" />Premium</span>}<div className="absolute right-2.5 top-2.5 z-20"><FavoriteButton propertyId={property.id} currentUserId={currentUserId} initialFavorited={favorited} /></div></div>
-    <Link href={`/elan/${property.id}`} className="block"><h3 className="mt-3 line-clamp-2 min-h-[2.7rem] text-[15.5px] font-semibold leading-snug text-ink">{property.title}</h3><p className="mt-1 min-h-[1.25rem] text-[12.5px] text-ink-soft">{property.districtName ?? ""}{property.cityName ? `, ${property.cityName}` : ""}{property.floor && property.total_floors ? ` · ${property.floor}/${property.total_floors} mərtəbə` : ""}</p>{visibleTags.length > 0 && <div className="mt-2.5 flex min-h-[1.5rem] flex-wrap gap-1.5">{visibleTags.map((tag) => <span key={tag} className="rounded-full bg-teal/8 px-2 py-0.5 text-[11px] text-teal-deep">{tag}</span>)}{rest > 0 && <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] text-ink-soft">+{rest}</span>}</div>}</Link>
-    <div className="mt-3 flex items-center justify-between border-t border-dashed border-line pt-2.5"><span className="font-mono text-[17px] font-semibold text-brick">{property.price} ₼ <small className="font-sans text-[11px] font-normal text-ink-soft">/ay</small></span></div>
-  </article>;
+type Props = {
+  property: {
+    id: string;
+    title: string;
+    price: number;
+    floor: number | null;
+    total_floors: number | null;
+    rooms?: number;
+    area_m2?: number;
+    is_premium: boolean;
+    is_renovated: boolean;
+    is_furnished: boolean;
+    has_elevator: boolean;
+    has_balcony: boolean;
+    utilities_included: boolean;
+    cityName?: string;
+    districtName?: string;
+    thumbnailUrl?: string | null;
+    thumbnailType?: string | null;
+  };
+  tilt?: "left" | "right";
+  currentUserId?: string | null;
+  favorited?: boolean;
+};
+
+export function PropertyCard({ property: p, currentUserId, favorited }: Props) {
+  const locale = useLocale() as Locale;
+  const t = discovery[locale];
+  const location = [p.districtName, p.cityName].filter(Boolean).join(", ");
+  const amenities = [
+    p.is_renovated,
+    p.is_furnished,
+    p.has_elevator,
+    p.has_balcony,
+    p.utilities_included,
+  ];
+  return (
+    <article className="rh-card">
+      <Link href={`/elan/${p.id}`}>
+        <div className="rh-photo">
+          {!p.thumbnailUrl ? (
+            <span>
+              <House aria-hidden />
+              {t.noPhoto}
+            </span>
+          ) : p.thumbnailType === "video" ? (
+            <video src={p.thumbnailUrl} preload="metadata" muted playsInline />
+          ) : (
+            <Image
+              src={p.thumbnailUrl}
+              alt=""
+              fill
+              sizes="(max-width: 690px) 100vw, 390px"
+              unoptimized
+            />
+          )}
+          {p.is_premium && (
+            <strong>
+              <Star size={13} aria-hidden />
+              Premium
+            </strong>
+          )}
+        </div>
+        <p className="rh-price">
+          {Number(p.price).toLocaleString(locale)} ₼{" "}
+          <small>{getDictionary(locale).home.perMonth}</small>
+        </p>
+        <h3>{p.title}</h3>
+        {location && (
+          <p className="rh-location">
+            <MapPin size={16} aria-hidden />
+            {location}
+          </p>
+        )}
+        <div className="rh-specs">
+          {!!p.rooms && (
+            <span>
+              {p.rooms} {p.rooms === 1 && locale === "en" ? "room" : t.room}
+            </span>
+          )}
+          {!!p.area_m2 && <span>{p.area_m2} m²</span>}
+          {p.floor != null && p.total_floors != null && (
+            <span>
+              {p.floor}/{p.total_floors} {t.floor}
+            </span>
+          )}
+        </div>
+        <p className="rh-tags">{t.amenities.filter((_, i) => amenities[i]).join(", ")}</p>
+      </Link>
+      <div className="rh-save">
+        <FavoriteButton
+          propertyId={p.id}
+          currentUserId={currentUserId}
+          initialFavorited={favorited}
+        />
+      </div>
+    </article>
+  );
 }
